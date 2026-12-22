@@ -3,7 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dr. Najeeb Al-Omaisi | Academic Researcher</title>
+  <title>Dr. Najeeb Al-Omaisi | نجيب العميسي | Public Administration &amp; Political Economy</title>
+  <meta name="description" content="Research by Dr. Najeeb Al-Omaisi on public finance, conflict economies and governance in Yemen and the MENA region. Explore publications, projects and academic CV.">
+  <link rel="canonical" href="https://najeebalomaisi.github.io/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Dr. Najeeb Al-Omaisi | نجيب العميسي | Public Administration &amp; Political Economy">
+  <meta property="og:url" content="https://najeebalomaisi.github.io/">
+  <meta property="og:description" content="Research by Dr. Najeeb Al-Omaisi on public finance, conflict economies and governance in Yemen and the MENA region. Explore publications, projects and academic CV.">
+  <meta property="og:image" content="https://najeebalomaisi.github.io/portrait.jpg">
+  <meta property="og:image:alt" content="Dr. Najeeb Al-Omaisi">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://najeebalomaisi.github.io/",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Najeeb Al-Omaisi",
+    "alternateName": [
+      "نجيب العميسي",
+      "Najeeb Alomaisi"
+    ],
+    "honorificPrefix": "Dr.",
+    "jobTitle": "Academic Researcher",
+    "url": "https://najeebalomaisi.github.io/",
+    "image": "https://najeebalomaisi.github.io/portrait.jpg",
+    "sameAs": [
+      "https://scholar.google.com/citations?user=j5KVv6kAAAAJ",
+      "https://orcid.org/0000-0003-2662-8130",
+      "https://www.researchgate.net/profile/Najeeb-Alomaisi",
+      "https://de.linkedin.com/in/najeeb-alomaisi-9237546b",
+      "https://najeebalomaisi.com/en/"
+    ],
+    "knowsAbout": [
+      "Public administration",
+      "Political economy",
+      "Public finance",
+      "Yemen"
+    ]
+  }
+}
+  </script>
 <style>
   * { box-sizing: border-box }
   :root { --ink:#163652; --line:#d5dfe6; --blue:#345f80; --paper:#f3f7fa }
@@ -21,7 +62,11 @@
   header { background:var(--paper); border-bottom:1px solid var(--line) }
   header, section { scroll-margin-top:76px }
   .intro { display:grid; grid-template-columns: 63% 34%; justify-content:space-between; align-items:center; padding:68px 0 }
-  svg { width:100%; color:#809cb2 }
+  .portrait { width:min(100%,308px); height:auto; justify-self:end; border-radius:5px }
+  .arabic { text-align:left; font:normal 26px/1.5 "Segoe UI",Arial,sans-serif; color:var(--blue); margin:0 0 12px }
+  .profiles { display:flex; flex-wrap:wrap; gap:8px 20px }
+  .profiles a { text-decoration:underline; text-underline-offset:4px; color:var(--blue) }
+  .profiles a:hover { color:var(--ink) }
   .role { display:flex; align-items:center; gap:14px; font:bold 13px Arial,sans-serif; color:var(--blue); text-transform:uppercase; letter-spacing:.16em }
   .role::before { content:""; width:38px; height:2px; background:currentColor }
   h1,h2,h3,.publication strong { font:normal 34px/1.2 Georgia,serif; color:var(--ink); margin:0; text-wrap:balance }
@@ -34,6 +79,7 @@
   #publications h2 { grid-row:1 / span 2; align-self:start }
   section > :not(h2) { grid-column:2 }
   p { margin:0 }
+  .bio h2 { grid-row:1 / span 2 }
   .tag { display:inline-block; font-size:14px; color:var(--blue); font-weight:600 }
   .tag:not(:last-child)::after { content:"·"; margin:0 7px; color:#7292ac }
   .grid { display:grid; grid-template-columns:1fr 1fr; gap:34px }
@@ -51,11 +97,13 @@
     h2 { font-size:30px }
   }
   @media(max-width:680px) {
-    .brand,svg { display:none }
+    .brand { display:none }
     .links { display:grid; width:100%; grid-template-columns:repeat(3,1fr); gap:0; text-align:center }
     .links a { font-size:14px }
     header,section { scroll-margin-top:86px }
-    .intro { display:block }
+    .intro { display:flex; flex-direction:column-reverse; align-items:start; gap:20px; padding:28px 0 }
+    .portrait { width:135px }
+    .arabic { font-size:22px }
     .button { padding:10px 14px; font-size:14px }
     .actions { gap:10px }
     h1 { font-size:clamp(29px,9vw,48px) }
@@ -84,26 +132,14 @@
       <div>
         <div class="role">Academic Researcher</div>
         <h1>Dr. Najeeb Al-Omaisi</h1>
+        <div class="arabic" lang="ar" dir="rtl">د. نجيب العميسي</div>
         <p>Public administration and political economy in Yemen and the wider Middle East and North Africa</p>
         <div class="actions">
           <a class="button" href="#publications">View publications <span aria-hidden="true">↓</span></a>
-          <a class="button" href="#contact">Contact</a>
+          <a class="button" href="https://najeebalomaisi.com/assets/cv/Najeeb_Alomaisi_Academic_Policy_Civic_CV_2026.pdf">CV (PDF)</a>
         </div>
       </div>
-      <svg aria-hidden="true" viewBox="0 0 420 300" fill="none" stroke="currentColor" stroke-width="1.1">
-<defs>
-<pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0" stroke-width=".7"/></pattern>
-<g id="column">
-<path d="M0 0h42v5H0zM3 5q0 8 6 9h24q6-1 6-9M7 14h28v4H7zM10 18L6 146h30L32 18zM5 146h32v4H5zM2 150h38v5H2z"/>
-<path d="M12 21L9 143"/><path d="M15 21L13 143"/><path d="M18 21L17 143"/><path d="M21 21L21 143"/><path d="M24 21L25 143"/><path d="M27 21L29 143"/><path d="M30 21L33 143"/>
-<path fill="url(#hatch)" d="M28 18l3 128h5L32 18zM4 5h34l-4 8H8z"/>
-</g></defs>
-<path d="M0 85L210 9l210 76M10 86l200-72 200 72M29 85l181-65 181 65zM58 80l152-54 152 54zM13 86h394v6H13zM19 92h382v20H19zM14 112h392v5H14z"/>
-<path fill="url(#hatch)" d="M19 92h382v6H19zM58 80l152-54 152 54-152-46z"/>
-<path stroke-dasharray="3 4" stroke-width="7" d="M22 104h376"/>
-<use href="#column" x="19" y="117"/><use href="#column" x="87" y="117"/><use href="#column" x="155" y="117"/><use href="#column" x="223" y="117"/><use href="#column" x="291" y="117"/><use href="#column" x="359" y="117"/>
-<path d="M14 279v-7h392v7M8 286v-7h404v7M2 293v-7h416v7M0 293h420"/>
-</svg>
+      <img class="portrait" src="portrait.jpg" width="308" height="278" alt="Dr. Najeeb Al-Omaisi">
     </div>
   </header>
 
@@ -111,6 +147,13 @@
 
     <section class="bio">
       <h2>About</h2>
+      <div class="profiles" aria-label="Academic profiles">
+        <a rel="me" href="https://scholar.google.com/citations?user=j5KVv6kAAAAJ">Google Scholar</a>
+        <a rel="me" href="https://orcid.org/0000-0003-2662-8130">ORCID</a>
+        <a rel="me" href="https://www.researchgate.net/profile/Najeeb-Alomaisi">ResearchGate</a>
+        <a rel="me" href="https://de.linkedin.com/in/najeeb-alomaisi-9237546b">LinkedIn</a>
+        <a rel="me" href="https://najeebalomaisi.com/en/">Personal website</a>
+      </div>
       <p>
         Dr. Najeeb Al-Omaisi is an academic researcher specializing in public administration,
         economic governance, public finance, conflict economies, institutional fragmentation,
@@ -262,7 +305,7 @@
 
     <section id="cv">
       <h2>Curriculum Vitae</h2>
-      <a class="button" href="mailto:nalomaisi@yahoo.com?subject=Academic%20CV%20request">Request CV by email</a>
+      <a class="button" href="https://najeebalomaisi.com/assets/cv/Najeeb_Alomaisi_Academic_Policy_Civic_CV_2026.pdf">View academic CV (PDF)</a>
 
       <h3>Core Skills</h3>
       <div>
