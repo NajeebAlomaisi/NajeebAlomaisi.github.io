@@ -5,258 +5,64 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dr. Najeeb Al-Omaisi | Academic Researcher</title>
 <style>
-  :root {
-    --navy: #0b132b;
-    --navy-soft: #1c2541;
-    --teal: #0e7c7b;
-    --teal-light: #17a398;
-    --gold: #c9a227;
-    --cream: #f8f5ef;
-    --white: #ffffff;
-    --text: #1f2937;
-    --muted: #5f6b7a;
-    --border: #e5e7eb;
-    --shadow: 0 18px 45px rgba(11, 19, 43, 0.18);
+  * { box-sizing: border-box }
+  :root { --ink:#163652; --line:#d5dfe6; --blue:#345f80; --paper:#f3f7fa }
+  body { margin:0; color:#334858; font:17px/1.72 "Segoe UI",Arial,sans-serif; background:white }
+  .bar, .intro, main, footer { width:min(1090px,90%); margin:auto }
+  nav { position:sticky; top:0; background:white; border-bottom:1px solid var(--line); z-index:1 }
+  .bar, .links, .actions, #contact p:has(a) { display:flex; align-items:center; flex-wrap:wrap; gap:14px }
+  .bar { justify-content:space-between; min-height:76px }
+  .links { gap:clamp(18px,3vw,40px) }
+  a { color:var(--ink); text-decoration:none; font-size:15px; font-weight:600 }
+  a:focus-visible { outline:3px solid #477da6; outline-offset:4px }
+  .brand { font:32px Georgia,serif; letter-spacing:-3px; border-bottom:2px solid var(--blue); padding-right:3px }
+  .links a { padding:7px 0; border-bottom:2px solid transparent }
+  .links a:hover, .links [aria-current] { border-color:var(--blue) }
+  header { background:var(--paper); border-bottom:1px solid var(--line) }
+  header, section { scroll-margin-top:76px }
+  .intro { display:grid; grid-template-columns: 63% 34%; justify-content:space-between; align-items:center; padding:68px 0 }
+  svg { width:100%; color:#809cb2 }
+  .role { display:flex; align-items:center; gap:14px; font:bold 13px Arial,sans-serif; color:var(--blue); text-transform:uppercase; letter-spacing:.16em }
+  .role::before { content:""; width:38px; height:2px; background:currentColor }
+  h1,h2,h3,.publication strong { font:normal 34px/1.2 Georgia,serif; color:var(--ink); margin:0; text-wrap:balance }
+  h1 { font-size:clamp(40px,5.1vw,66px); letter-spacing:-.04em; margin:16px 0 12px }
+  header p { font:clamp(19px,2vw,23px)/1.5 Georgia,serif; max-width:540px; margin:0 0 28px; color:#425d72 }
+  .button { display:inline-flex; align-items:center; gap:16px; padding:10px 21px; border:1px solid var(--blue); border-radius:4px }
+  .button:first-child { background:var(--ink); color:white; border-color:var(--ink) }
+  .button:hover { background:var(--blue); color:white }
+  section { display:grid; grid-template-columns:26% 1fr; column-gap:5%; row-gap:18px; padding:56px 0; border-bottom:1px solid var(--line) }
+  #publications h2 { grid-row:1 / span 2; align-self:start }
+  section > :not(h2) { grid-column:2 }
+  p { margin:0 }
+  .tag { display:inline-block; font-size:14px; color:var(--blue); font-weight:600 }
+  .tag:not(:last-child)::after { content:"·"; margin:0 7px; color:#7292ac }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:34px }
+  h3,.publication strong { font-size:23px; margin-bottom:10px }
+  .card { border-top:2px solid #a6bccb; padding-top:16px; font-size:16px }
+  .publication + .publication { border-top:1px solid var(--line); padding-top:20px }
+  .publication em,footer { font-size:15px; color:#506577 }
+  #cv a { justify-self:start }
+  #cv h3 { margin:14px 0 0 }
+  footer { padding:30px 0 }
+  @media(max-width:850px) {
+    section { display:block; padding:36px 0 }
+    section > * + * { margin-top:18px }
+    .intro { padding:48px 0 }
+    h2 { font-size:30px }
   }
-
-  * {
-    box-sizing: border-box;
+  @media(max-width:680px) {
+    .brand,svg { display:none }
+    .links { display:grid; width:100%; grid-template-columns:repeat(3,1fr); gap:0; text-align:center }
+    .links a { font-size:14px }
+    header,section { scroll-margin-top:86px }
+    .intro { display:block }
+    .button { padding:10px 14px; font-size:14px }
+    .actions { gap:10px }
+    h1 { font-size:clamp(29px,9vw,48px) }
+    .grid { grid-template-columns:1fr; gap:24px }
+    body { font-size:16px }
   }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    margin: 0;
-    font-family: Georgia, "Times New Roman", serif;
-    color: var(--text);
-    line-height: 1.75;
-    background:
-      linear-gradient(
-        120deg,
-        rgba(11, 19, 43, 0.72),
-        rgba(14, 124, 123, 0.54),
-        rgba(201, 162, 39, 0.25)
-      ),
-      url("https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1800&q=80")
-      center/cover fixed;
-  }
-
-  nav {
-    background: rgba(11, 19, 43, 0.92);
-    backdrop-filter: blur(14px);
-    padding: 15px 20px;
-    text-align: center;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  }
-
-  nav a {
-    color: #f8fafc;
-    text-decoration: none;
-    margin: 0 15px;
-    font-family: Arial, sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 0.2px;
-    transition: color 0.2s ease;
-  }
-
-  nav a:hover {
-    color: var(--gold);
-    text-decoration: none;
-  }
-
-  header {
-    color: white;
-    padding: 115px 25px 130px;
-    text-align: center;
-  }
-
-  header h1 {
-    font-size: clamp(42px, 6vw, 72px);
-    line-height: 1.08;
-    margin-bottom: 20px;
-    letter-spacing: -1px;
-    text-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
-  }
-
-  header p {
-    max-width: 920px;
-    margin: auto;
-    font-size: 23px;
-    color: rgba(255, 255, 255, 0.94);
-    text-shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
-  }
-
-  main {
-    max-width: 1120px;
-    margin: -70px auto 45px;
-    padding: 0 22px;
-  }
-
-  section {
-    background: rgba(255, 255, 255, 0.96);
-    margin-bottom: 28px;
-    padding: 38px;
-    border-radius: 26px;
-    box-shadow: var(--shadow);
-    border: 1px solid rgba(255, 255, 255, 0.65);
-  }
-
-  h2 {
-    color: var(--navy);
-    font-size: 34px;
-    margin-top: 0;
-    margin-bottom: 18px;
-    position: relative;
-  }
-
-  h2::after {
-    content: "";
-    display: block;
-    width: 76px;
-    height: 4px;
-    background: linear-gradient(90deg, var(--teal), var(--gold));
-    border-radius: 99px;
-    margin-top: 10px;
-  }
-
-  h3 {
-    color: var(--navy-soft);
-    margin-bottom: 8px;
-    font-size: 21px;
-  }
-
-  p {
-    color: #263244;
-    font-size: 17px;
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 20px;
-  }
-
-  .card {
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 22px;
-    background:
-      linear-gradient(180deg, #ffffff, #f8fafc);
-    box-shadow: 0 10px 25px rgba(11, 19, 43, 0.08);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-  }
-
-  .card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 18px 38px rgba(11, 19, 43, 0.16);
-    border-color: rgba(14, 124, 123, 0.35);
-  }
-
-  .button {
-    display: inline-block;
-    background: linear-gradient(135deg, var(--teal), var(--teal-light));
-    color: white;
-    padding: 12px 21px;
-    border-radius: 999px;
-    text-decoration: none;
-    font-family: Arial, sans-serif;
-    font-weight: 700;
-    margin: 7px;
-    box-shadow: 0 10px 22px rgba(14, 124, 123, 0.28);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-  }
-
-  .button:hover {
-    transform: translateY(-2px);
-    background: linear-gradient(135deg, var(--navy-soft), var(--teal));
-    box-shadow: 0 14px 30px rgba(11, 19, 43, 0.28);
-    text-decoration: none;
-  }
-
-  .tag {
-    display: inline-block;
-    background: linear-gradient(135deg, #ecfdf5, #fef9c3);
-    color: var(--navy);
-    padding: 8px 13px;
-    margin: 6px;
-    border-radius: 999px;
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    border: 1px solid rgba(14, 124, 123, 0.22);
-  }
-
-  .publication {
-    border-bottom: 1px solid var(--border);
-    padding: 18px 0;
-  }
-
-  .publication strong {
-    color: var(--navy);
-    font-size: 18px;
-  }
-
-  .publication em {
-    color: var(--muted);
-  }
-
-  .publication:last-child {
-    border-bottom: none;
-  }
-
-  #contact p .button {
-    min-width: 125px;
-    text-align: center;
-  }
-
-  footer {
-    color: white;
-    text-align: center;
-    padding: 38px 15px 48px;
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-    background: rgba(11, 19, 43, 0.72);
-    backdrop-filter: blur(8px);
-  }
-
-  @media (max-width: 700px) {
-    header {
-      padding: 80px 18px 110px;
-    }
-
-    header h1 {
-      font-size: 38px;
-    }
-
-    header p {
-      font-size: 18px;
-    }
-
-    nav a {
-      display: inline-block;
-      margin: 6px 8px;
-    }
-
-    main {
-      margin-top: -55px;
-      padding: 0 14px;
-    }
-
-    section {
-      padding: 25px;
-      border-radius: 20px;
-    }
-
-    h2 {
-      font-size: 29px;
-    }
-  }
+  @media(prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth } }
 </style>
 
   body {
@@ -643,30 +449,48 @@
 
 <body>
 
-  <nav>
+  <nav aria-label="Main"><div class="bar">
+    <a class="brand" href="#about" aria-label="Dr. Najeeb Al-Omaisi home">NA</a>
+    <div class="links">
     <a href="#about">About</a>
     <a href="#research">Research</a>
     <a href="#publications">Publications</a>
     <a href="#projects">Projects</a>
     <a href="#cv">CV</a>
     <a href="#contact">Contact</a>
-  </nav>
+  </div></div></nav>
 
-  <header>
-    <h1>Dr. Najeeb Al-Omaisi</h1>
-    <p>
-      Academic Researcher in Public Administration, Economic Governance,
-      Conflict Economies, Institutional Fragmentation, and Yemen/MENA Political Economy.
-    </p>
-    <br>
-    <a class="button" href="#publications">View Publications</a>
-    <a class="button" href="#contact">Contact</a>
-    <a class="button" href="files/Najeeb_Alomaisi_CV.pdf">Download CV</a>
+  <header id="about">
+    <div class="intro">
+      <div>
+        <div class="role">Academic Researcher</div>
+        <h1>Dr. Najeeb Al-Omaisi</h1>
+        <p>Public administration and political economy in Yemen and the wider Middle East and North Africa</p>
+        <div class="actions">
+          <a class="button" href="#publications">View publications <span aria-hidden="true">↓</span></a>
+          <a class="button" href="#contact">Contact</a>
+        </div>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 420 300" fill="none" stroke="currentColor" stroke-width="1.1">
+<defs>
+<pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0" stroke-width=".7"/></pattern>
+<g id="column">
+<path d="M0 0h42v5H0zM3 5q0 8 6 9h24q6-1 6-9M7 14h28v4H7zM10 18L6 146h30L32 18zM5 146h32v4H5zM2 150h38v5H2z"/>
+<path d="M12 21L9 143"/><path d="M15 21L13 143"/><path d="M18 21L17 143"/><path d="M21 21L21 143"/><path d="M24 21L25 143"/><path d="M27 21L29 143"/><path d="M30 21L33 143"/>
+<path fill="url(#hatch)" d="M28 18l3 128h5L32 18zM4 5h34l-4 8H8z"/>
+</g></defs>
+<path d="M0 85L210 9l210 76M10 86l200-72 200 72M29 85l181-65 181 65zM58 80l152-54 152 54zM13 86h394v6H13zM19 92h382v20H19zM14 112h392v5H14z"/>
+<path fill="url(#hatch)" d="M19 92h382v6H19zM58 80l152-54 152 54-152-46z"/>
+<path stroke-dasharray="3 4" stroke-width="7" d="M22 104h376"/>
+<use href="#column" x="19" y="117"/><use href="#column" x="87" y="117"/><use href="#column" x="155" y="117"/><use href="#column" x="223" y="117"/><use href="#column" x="291" y="117"/><use href="#column" x="359" y="117"/>
+<path d="M14 279v-7h392v7M8 286v-7h404v7M2 293v-7h416v7M0 293h420"/>
+</svg>
+    </div>
   </header>
 
   <main>
 
-    <section id="about">
+    <section class="bio">
       <h2>About</h2>
       <p>
         Dr. Najeeb Al-Omaisi is an academic researcher specializing in public administration,
@@ -746,7 +570,7 @@
     </section>
 
     <section id="publications">
-      <h2>Selected Publications and Research Papers</h2>
+      <h2>Selected Publications &amp; Research Papers</h2>
 
       <div class="publication">
         <strong>Conflict Economies and Multi-Alignment: Structural Drivers of War and Peacebuilding Failure in Yemen.</strong>
@@ -819,16 +643,7 @@
 
     <section id="cv">
       <h2>Curriculum Vitae</h2>
-      <p>
-        A complete academic CV can be made available as a downloadable PDF.
-        Upload your CV to a folder named <strong>files</strong> and name it:
-      </p>
-
-      <p>
-        <strong>Najeeb_Alomaisi_CV.pdf</strong>
-      </p>
-
-      <a class="button" href="files/Najeeb_Alomaisi_CV.pdf">Download Academic CV</a>
+      <a class="button" href="mailto:nalomaisi@yahoo.com?subject=Academic%20CV%20request">Request CV by email</a>
 
       <h3>Core Skills</h3>
       <div>
@@ -854,12 +669,8 @@
       </p>
 
       <p>
-        <a class="button" href="mailto:nalomaisi@yahoo.com">Email</a>
+        <a class="button" href="mailto:nalomaisi@yahoo.com">nalomaisi@yahoo.com</a>
         <a class="button" href="https://github.com/NajeebAlomaisi">GitHub</a>
-        <a class="button" href="#">ORCID</a>
-        <a class="button" href="#">Google Scholar</a>
-        <a class="button" href="#">LinkedIn</a>
-        <a class="button" href="#">ResearchGate</a>
       </p>
 
       <p>
@@ -873,5 +684,21 @@
     © 2026 Dr. Najeeb Al-Omaisi. Academic website hosted with GitHub Pages.
   </footer>
 
+  <script>
+    const links = [...document.querySelectorAll('.links a')];
+    function highlightSection() {
+      const current = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+        ? (location.hash === "#cv" ? links.at(-2) : links.at(-1))
+        : links.filter(link => document.querySelector(link.hash).getBoundingClientRect().top <= 110).pop();
+      for (const link of links) {
+        if (link === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    addEventListener('scroll', highlightSection, {passive:true});
+    addEventListener('resize', highlightSection);
+    addEventListener('hashchange', highlightSection);
+    highlightSection();
+  </script>
 </body>
 </html>
